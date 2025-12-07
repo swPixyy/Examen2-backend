@@ -1,0 +1,20 @@
+-- sql/schema_contactos.sql
+CREATE TABLE IF NOT EXISTS contactos (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  nombre VARCHAR(100) NOT NULL,
+  correo VARCHAR(150) NOT NULL,
+  asunto VARCHAR(150) NOT NULL,
+  mensaje TEXT NOT NULL,
+  tipo_consulta ENUM('General','Soporte','Ventas','Otro') NOT NULL DEFAULT 'General',
+  leido TINYINT(1) NOT NULL DEFAULT 0,
+  creado_en TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+
+-- sql/schema_usuarios.sql
+CREATE TABLE IF NOT EXISTS usuarios (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  correo VARCHAR(150) NOT NULL UNIQUE,
+  password VARCHAR(255) NOT NULL,
+  creado_en TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

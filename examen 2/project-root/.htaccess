@@ -1,0 +1,14 @@
+# Activar motor de reescritura
+RewriteEngine On
+
+# Bloquear acceso directo desde navegador (barra de direcciones) a archivos PHP en api/ y config/
+RewriteCond %{THE_REQUEST} ^[A-Z]{3,}\s/+api/.*\.php\sHTTP
+RewriteRule ^api/.*\.php$ - [F]
+
+RewriteCond %{THE_REQUEST} ^[A-Z]{3,}\s/+config/.*\.php\sHTTP
+RewriteRule ^config/.*\.php$ - [F]
+
+# Permitir acceso a HTML, CSS, JS, imágenes
+<FilesMatch "\.(html|css|js|png|jpg|jpeg|gif|svg|webp)$">
+  Require all granted
+</FilesMatch>
